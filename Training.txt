@@ -1,0 +1,13 @@
+from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
+
+early_stop = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)
+reduce_lr = ReduceLROnPlateau(monitor='val_loss', factor=0.3, patience=3, verbose=1)
+
+EPOCHS = 30
+
+history = model.fit(
+    train_data_gen,
+    epochs=EPOCHS,
+    validation_data=val_data_gen,
+    callbacks=[early_stop, reduce_lr]
+)
